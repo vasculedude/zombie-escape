@@ -8,7 +8,7 @@ export default class LoginScene extends Phaser.Scene {
     preload() {
         this.load.audio(
             'background-music',
-            `${import.meta.env.BASE_URL}audio/Depth.ogg`
+            `${import.meta.env.BASE_URL}audio/background.mp3`
         );
     }
 
