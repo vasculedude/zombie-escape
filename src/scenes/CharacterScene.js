@@ -9,6 +9,18 @@ export default class CharacterScene extends Phaser.Scene {
         super('CharacterScene');
     }
 
+    preload() {
+        CHARACTER_CATALOG.forEach(character => {
+            const textureKey = `character-skin-${character.id}`;
+            if (!this.textures.exists(textureKey)) {
+                this.load.image(
+                    textureKey,
+                    `/images/characters/${character.id}.png`
+                );
+            }
+        });
+    }
+
     create() {
         this.cameras.main.setBackgroundColor('#1b1b1b');
         this.ownedCharacters = this.registry.get('ownedCharacters') || [];
@@ -41,6 +53,8 @@ export default class CharacterScene extends Phaser.Scene {
                 92,
                 0x252525
             ).setStrokeStyle(2, 0x666666);
+            this.add.image(x + 143, y + 1, `character-skin-${character.id}`)
+                .setDisplaySize(38, 58);
             const title = this.add.text(x - 160, y - 28, character.name, {
                 fontSize: '19px',
                 color: '#ffffff',
@@ -57,7 +71,7 @@ export default class CharacterScene extends Phaser.Scene {
                     fontSize: '12px',
                     color: '#bbbbbb',
                     lineSpacing: 2,
-                    wordWrap: { width: 315 }
+                    wordWrap: { width: 270 }
                 }
             );
             const card = { background, title, details, character };

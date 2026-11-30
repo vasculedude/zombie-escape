@@ -9,6 +9,11 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
 
     static createSpriteTexture(scene, characterId) {
         const character = getCharacterById(characterId);
+        const skinTextureKey = `character-skin-${character.id}`;
+        if (scene.textures.exists(skinTextureKey)) {
+            return skinTextureKey;
+        }
+
         const textureKey = `player-${character.id}`;
 
         if (!scene.textures.exists(textureKey)) {
@@ -97,12 +102,24 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
         // PLAYER
         // =========================
 
-        this.setDisplaySize(42, 42);
+        const hasCharacterSkin = this.texture.key.startsWith('character-skin-');
+        this.setDisplaySize(42, hasCharacterSkin ? 64 : 42);
         this.setOrigin(0.5, 0.5);
         this.setDepth(15);
 
-        this.body.setSize(18, 24);
-        this.body.setOffset(15, 16);
+        if (hasCharacterSkin) {
+            const { width, height } = this.texture.getSourceImage();
+            const bodyWidth = width * 0.42;
+            const bodyHeight = height * 0.38;
+            this.body.setSize(bodyWidth, bodyHeight);
+            this.body.setOffset(
+                (width - bodyWidth) / 2,
+                height * 0.35
+            );
+        } else {
+            this.body.setSize(18, 24);
+            this.body.setOffset(15, 16);
+        }
 
         this.character = scene.character ||
             getCharacterById(scene.registry.get('selectedCharacter'));
