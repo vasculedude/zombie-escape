@@ -15,7 +15,7 @@ export default class CharacterScene extends Phaser.Scene {
             if (!this.textures.exists(textureKey)) {
                 this.load.image(
                     textureKey,
-                    `/images/characters/${character.id}.png`
+                    `${import.meta.env.BASE_URL}images/characters/${character.id}.png`
                 );
             }
         });
